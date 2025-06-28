@@ -17,7 +17,7 @@ func main() {
 		InputTargetHost: goflags.StringSlice{
 			//"nursing.lzihospital.cn,103.213.96.250:443",
 			//"https://nursing.lzihospital.cn:443",
-			"https://nursing.lzihospital.cn:443\t103.213.96.250",
+			"https://nursing.lzihospital.cn:443\t103.213.96.249",
 		},
 		Resolvers: []string{
 			"223.5.5.5:53", "223.6.6.6:53", "119.29.29.29:53", "180.76.76.76:53",

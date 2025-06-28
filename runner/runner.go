@@ -1539,7 +1539,6 @@ func (r *Runner) targets(hp *httpx.HTTPX, target string) chan httpx.Target {
 				onlyHost = target[:idxComma]
 			}
 			_t := httpx.Target{Host: target[idxComma+1:], CustomHost: target[:idxComma], CustomSniName: onlyHost}
-			fmt.Printf(">>>>>>>> %#v\n", _t)
 			results <- _t
 		case stringsutil.HasPrefixAny(target, "http://", "https://") && stringsutil.ContainsAny(target, ","):
 			idxComma := strings.Index(target, ",")
@@ -1552,12 +1551,9 @@ func (r *Runner) targets(hp *httpx.HTTPX, target string) chan httpx.Target {
 			if onlyHost == "" {
 				onlyHost = URL.Host
 			}
-			//_t := httpx.Target{Host: URL.Host, CustomIP: target[idxComma+1:], CustomSniName: onlyHost}
 			_t := httpx.Target{Host: target[:idxComma], CustomHost: onlyHost, CustomIP: target[idxComma+1:], CustomSniName: onlyHost}
-			fmt.Printf(">>>>>>>> %#v\n", _t)
 			results <- _t
 		default:
-			fmt.Printf("default %+v\n", target)
 			results <- httpx.Target{Host: target}
 		}
 	}()
