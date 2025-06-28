@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"github.com/logrusorgru/aurora"
-	"github.com/projectdiscovery/httpx/internal/testutils"
+	"gitlab.4399.cn/gz007/httpx/internal/testutils"
 )
 
 var (

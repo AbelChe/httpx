@@ -6,10 +6,10 @@ import (
 	"testing"
 
 	_ "github.com/projectdiscovery/fdmax/autofdmax"
-	"github.com/projectdiscovery/httpx/common/httpx"
 	"github.com/projectdiscovery/mapcidr/asn"
 	stringsutil "github.com/projectdiscovery/utils/strings"
 	"github.com/stretchr/testify/require"
+	"gitlab.4399.cn/gz007/httpx/common/httpx"
 )
 
 func TestRunner_domain_targets(t *testing.T) {

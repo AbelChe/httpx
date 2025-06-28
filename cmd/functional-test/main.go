@@ -11,7 +11,7 @@ import (
 	"github.com/logrusorgru/aurora"
 	"github.com/pkg/errors"
 
-	"github.com/projectdiscovery/httpx/internal/testutils"
+	"gitlab.4399.cn/gz007/httpx/internal/testutils"
 )
 
 var (

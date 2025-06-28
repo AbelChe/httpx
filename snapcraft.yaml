@@ -29,6 +29,6 @@ apps:
 
 parts:
   httpx:
-    source: https://github.com/projectdiscovery/httpx.git
+    source: https://gitlab.4399.cn/gz007/httpx.git
     plugin: go
     go-channel: latest/stable

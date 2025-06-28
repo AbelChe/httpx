@@ -10,10 +10,10 @@ import (
 
 	"github.com/logrusorgru/aurora"
 	"github.com/projectdiscovery/gologger"
-	"github.com/projectdiscovery/httpx/internal/pdcp"
-	"github.com/projectdiscovery/httpx/runner"
 	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
 	_ "github.com/projectdiscovery/utils/pprof"
+	"gitlab.4399.cn/gz007/httpx/internal/pdcp"
+	"gitlab.4399.cn/gz007/httpx/runner"
 )
 
 func main() {

@@ -32,14 +32,14 @@ import (
 	"github.com/mfonda/simhash"
 	asnmap "github.com/projectdiscovery/asnmap/libs"
 	"github.com/projectdiscovery/fastdialer/fastdialer"
-	"github.com/projectdiscovery/httpx/common/customextract"
-	"github.com/projectdiscovery/httpx/common/hashes/jarm"
-	"github.com/projectdiscovery/httpx/common/pagetypeclassifier"
-	"github.com/projectdiscovery/httpx/static"
 	"github.com/projectdiscovery/mapcidr/asn"
 	"github.com/projectdiscovery/networkpolicy"
 	errorutil "github.com/projectdiscovery/utils/errors"
 	osutil "github.com/projectdiscovery/utils/os"
+	"gitlab.4399.cn/gz007/httpx/common/customextract"
+	"gitlab.4399.cn/gz007/httpx/common/hashes/jarm"
+	"gitlab.4399.cn/gz007/httpx/common/pagetypeclassifier"
+	"gitlab.4399.cn/gz007/httpx/static"
 
 	"github.com/Mzack9999/gcache"
 	"github.com/logrusorgru/aurora"
@@ -47,11 +47,11 @@ import (
 
 	"github.com/projectdiscovery/clistats"
 	"github.com/projectdiscovery/goconfig"
-	"github.com/projectdiscovery/httpx/common/hashes"
 	"github.com/projectdiscovery/retryablehttp-go"
 	sliceutil "github.com/projectdiscovery/utils/slice"
 	stringsutil "github.com/projectdiscovery/utils/strings"
 	urlutil "github.com/projectdiscovery/utils/url"
+	"gitlab.4399.cn/gz007/httpx/common/hashes"
 
 	"github.com/projectdiscovery/ratelimit"
 
@@ -59,11 +59,6 @@ import (
 	_ "github.com/projectdiscovery/fdmax/autofdmax"
 	"github.com/projectdiscovery/gologger"
 	"github.com/projectdiscovery/hmap/store/hybrid"
-	customport "github.com/projectdiscovery/httpx/common/customports"
-	fileutilz "github.com/projectdiscovery/httpx/common/fileutil"
-	"github.com/projectdiscovery/httpx/common/httputilz"
-	"github.com/projectdiscovery/httpx/common/httpx"
-	"github.com/projectdiscovery/httpx/common/stringz"
 	"github.com/projectdiscovery/mapcidr"
 	"github.com/projectdiscovery/rawhttp"
 	converstionutil "github.com/projectdiscovery/utils/conversion"
@@ -72,6 +67,11 @@ import (
 	iputil "github.com/projectdiscovery/utils/ip"
 	syncutil "github.com/projectdiscovery/utils/sync"
 	wappalyzer "github.com/projectdiscovery/wappalyzergo"
+	customport "gitlab.4399.cn/gz007/httpx/common/customports"
+	fileutilz "gitlab.4399.cn/gz007/httpx/common/fileutil"
+	"gitlab.4399.cn/gz007/httpx/common/httputilz"
+	"gitlab.4399.cn/gz007/httpx/common/httpx"
+	"gitlab.4399.cn/gz007/httpx/common/stringz"
 )
 
 // Runner is a client for running the enumeration process.

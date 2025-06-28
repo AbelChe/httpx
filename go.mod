@@ -1,4 +1,4 @@
-module github.com/projectdiscovery/httpx
+module gitlab.4399.cn/gz007/httpx
 
 go 1.23.0
 

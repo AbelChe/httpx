@@ -18,13 +18,6 @@ import (
 	"github.com/projectdiscovery/gologger"
 	"github.com/projectdiscovery/gologger/formatter"
 	"github.com/projectdiscovery/gologger/levels"
-	"github.com/projectdiscovery/httpx/common/customextract"
-	"github.com/projectdiscovery/httpx/common/customheader"
-	"github.com/projectdiscovery/httpx/common/customlist"
-	customport "github.com/projectdiscovery/httpx/common/customports"
-	fileutilz "github.com/projectdiscovery/httpx/common/fileutil"
-	"github.com/projectdiscovery/httpx/common/httpx"
-	"github.com/projectdiscovery/httpx/common/stringz"
 	"github.com/projectdiscovery/networkpolicy"
 	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
 	"github.com/projectdiscovery/utils/env"
@@ -33,6 +26,13 @@ import (
 	stringsutil "github.com/projectdiscovery/utils/strings"
 	updateutils "github.com/projectdiscovery/utils/update"
 	wappalyzer "github.com/projectdiscovery/wappalyzergo"
+	"gitlab.4399.cn/gz007/httpx/common/customextract"
+	"gitlab.4399.cn/gz007/httpx/common/customheader"
+	"gitlab.4399.cn/gz007/httpx/common/customlist"
+	customport "gitlab.4399.cn/gz007/httpx/common/customports"
+	fileutilz "gitlab.4399.cn/gz007/httpx/common/fileutil"
+	"gitlab.4399.cn/gz007/httpx/common/httpx"
+	"gitlab.4399.cn/gz007/httpx/common/stringz"
 )
 
 const (
