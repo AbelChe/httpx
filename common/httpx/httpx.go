@@ -3,6 +3,8 @@ package httpx
 import (
 	"crypto/tls"
 	"fmt"
+	"github.com/projectdiscovery/fastdialer/fastdialer/ja3/impersonate"
+	"github.com/projectdiscovery/gologger"
 	"io"
 	"net"
 	"net/http"
@@ -15,7 +17,6 @@ import (
 	"github.com/microcosm-cc/bluemonday"
 	"github.com/projectdiscovery/cdncheck"
 	"github.com/projectdiscovery/fastdialer/fastdialer"
-	"github.com/projectdiscovery/fastdialer/fastdialer/ja3/impersonate"
 	"github.com/projectdiscovery/httpx/common/httputilz"
 	"github.com/projectdiscovery/networkpolicy"
 	"github.com/projectdiscovery/rawhttp"
@@ -140,10 +141,19 @@ func New(options *Options) (*HTTPX, error) {
 	transport := &http.Transport{
 		DialContext: httpx.Dialer.Dial,
 		DialTLSContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
-			if options.TlsImpersonate {
-				return httpx.Dialer.DialTLSWithConfigImpersonate(ctx, network, addr, &tls.Config{InsecureSkipVerify: true, MinVersion: tls.VersionTLS10}, impersonate.Random, nil)
+			customSniName, _ := ctx.Value(fastdialer.SniName).(string)
+			tlsConfig := &tls.Config{}
+			if customSniName != "" {
+				gologger.Info().Msgf("Dialing %s %s, with custom sni name: %s\n", network, addr, customSniName)
+				tlsConfig.ServerName = customSniName
+				tlsConfig.InsecureSkipVerify = true
 			}
-			return httpx.Dialer.DialTLS(ctx, network, addr)
+			if options.TlsImpersonate {
+				tlsConfig.InsecureSkipVerify = true
+				tlsConfig.MinVersion = tls.VersionTLS10
+				return httpx.Dialer.DialTLSWithConfigImpersonate(ctx, network, addr, tlsConfig, impersonate.Random, nil)
+			}
+			return httpx.Dialer.DialTLSWithConfig(ctx, network, addr, tlsConfig)
 		},
 		MaxIdleConnsPerHost: -1,
 		TLSClientConfig: &tls.Config{

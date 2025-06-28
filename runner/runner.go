@@ -1250,7 +1250,21 @@ func (r *Runner) RunEnumeration() {
 
 		protocol := r.options.protocol
 		// attempt to parse url as is
-		if u, err := r.parseURL(k); err == nil {
+		if stringsutil.HasPrefixAny(k, "http://", "https://") && stringsutil.ContainsAny(k, ",") {
+			urlProtocolStr := func() string {
+				switch {
+				case strings.HasPrefix(k, "http://"):
+					return httpx.HTTP
+				case strings.HasPrefix(k, "https://"):
+					return httpx.HTTPS
+				default:
+					return httpx.HTTP
+				}
+			}()
+			if r.options.NoFallbackScheme && urlProtocolStr == httpx.HTTP || urlProtocolStr == httpx.HTTPS {
+				protocol = urlProtocolStr
+			}
+		} else if u, err := r.parseURL(k); err == nil {
 			if r.options.NoFallbackScheme && u.Scheme == httpx.HTTP || u.Scheme == httpx.HTTPS {
 				protocol = u.Scheme
 			}
@@ -1510,13 +1524,40 @@ func (r *Runner) targets(hp *httpx.HTTPX, target string) chan httpx.Target {
 				results <- httpx.Target{Host: target}
 				return
 			}
+			onlyHost, _, _ := net.SplitHostPort(URL.Host)
+			if onlyHost == "" {
+				onlyHost = URL.Host
+			}
 			for _, ip := range ips {
-				results <- httpx.Target{Host: target, CustomIP: ip}
+				results <- httpx.Target{Host: target, CustomIP: ip, CustomSniName: onlyHost}
 			}
 		case !stringsutil.HasPrefixAny(target, "http://", "https://") && stringsutil.ContainsAny(target, ","):
 			idxComma := strings.Index(target, ",")
-			results <- httpx.Target{Host: target[idxComma+1:], CustomHost: target[:idxComma]}
+			onlyHost, _, _ := net.SplitHostPort(target[:idxComma])
+
+			if onlyHost == "" {
+				onlyHost = target[:idxComma]
+			}
+			_t := httpx.Target{Host: target[idxComma+1:], CustomHost: target[:idxComma], CustomSniName: onlyHost}
+			fmt.Printf(">>>>>>>> %#v\n", _t)
+			results <- _t
+		case stringsutil.HasPrefixAny(target, "http://", "https://") && stringsutil.ContainsAny(target, ","):
+			idxComma := strings.Index(target, ",")
+			URL, err := r.parseURL(target[:idxComma])
+			if err != nil {
+				results <- httpx.Target{Host: target}
+				return
+			}
+			onlyHost, _, _ := net.SplitHostPort(URL.Host)
+			if onlyHost == "" {
+				onlyHost = URL.Host
+			}
+			//_t := httpx.Target{Host: URL.Host, CustomIP: target[idxComma+1:], CustomSniName: onlyHost}
+			_t := httpx.Target{Host: target[:idxComma], CustomHost: onlyHost, CustomIP: target[idxComma+1:], CustomSniName: onlyHost}
+			fmt.Printf(">>>>>>>> %#v\n", _t)
+			results <- _t
 		default:
+			fmt.Printf("default %+v\n", target)
 			results <- httpx.Target{Host: target}
 		}
 	}()
@@ -1576,6 +1617,10 @@ retry:
 			requestIP = target.CustomIP
 		}
 		ctx = context.WithValue(context.Background(), fastdialer.IP, requestIP)
+		// Pass the custom SNI to solve the SSL handshake problem of the custom host
+		if target.CustomSniName != "" {
+			ctx = context.WithValue(ctx, fastdialer.SniName, target.CustomSniName)
+		}
 	} else {
 		ctx = context.Background()
 	}
