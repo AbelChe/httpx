@@ -8,7 +8,7 @@ import (
 	"github.com/pkg/errors"
 	sliceutil "github.com/projectdiscovery/utils/slice"
 
-	"gitlab.4399.cn/gz007/httpx/common/httpx"
+	"github.com/AbelChe/httpx/common/httpx"
 )
 
 //nolint:gochecknoinits // this flag var needs a small refactor to avoid the use of the init function

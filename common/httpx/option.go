@@ -73,7 +73,7 @@ var DefaultOptions = Options{
 	VHostIgnoreNumberOfLines: false,
 	VHostStripHTML:           false,
 	VHostSimilarityRatio:     85,
-	DefaultUserAgent:         "httpx - Open-source project (gitlab.4399.cn/gz007/httpx)",
+	DefaultUserAgent:         "httpx - Open-source project (github.com/AbelChe/httpx)",
 }
 
 func (options *Options) parseCustomCookies() {

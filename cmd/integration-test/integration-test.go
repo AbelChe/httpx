@@ -5,8 +5,8 @@ import (
 	"os"
 	"strings"
 
+	"github.com/AbelChe/httpx/internal/testutils"
 	"github.com/logrusorgru/aurora"
-	"gitlab.4399.cn/gz007/httpx/internal/testutils"
 )
 
 var (

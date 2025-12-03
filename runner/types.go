@@ -17,7 +17,7 @@ import (
 	mapsutil "github.com/projectdiscovery/utils/maps"
 	wappalyzer "github.com/projectdiscovery/wappalyzergo"
 
-	"gitlab.4399.cn/gz007/httpx/common/httpx"
+	"github.com/AbelChe/httpx/common/httpx"
 )
 
 type AsnResponse struct {

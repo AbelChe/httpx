@@ -2,11 +2,11 @@ blank_issues_enabled: false
 
 contact_links:
   - name: Ask an question / advise on using httpx
-    url: https://gitlab.4399.cn/gz007/httpx/discussions/categories/q-a
+    url: https://github.com/AbelChe/httpx/discussions/categories/q-a
     about: Ask a question or request support for using httpx
 
   - name: Share idea / feature to discuss for httpx
-    url: https://gitlab.4399.cn/gz007/httpx/discussions/categories/ideas
+    url: https://github.com/AbelChe/httpx/discussions/categories/ideas
     about: Share idea / feature to discuss for httpx
 
   - name: Connect with PD Team (Discord)

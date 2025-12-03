@@ -1,6 +1,6 @@
 package customlist
 
-import "gitlab.4399.cn/gz007/httpx/common/fileutil"
+import "github.com/AbelChe/httpx/common/fileutil"
 
 const maxRecursion = 10
 

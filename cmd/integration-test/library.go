@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"os"
 
-	"gitlab.4399.cn/gz007/httpx/internal/testutils"
-	"gitlab.4399.cn/gz007/httpx/runner"
+	"github.com/AbelChe/httpx/internal/testutils"
+	"github.com/AbelChe/httpx/runner"
 )
 
 var libraryTestcases = map[string]testutils.TestCase{
@@ -45,7 +45,7 @@ func (h *httpxLibrary) Execute() error {
 
 	httpxRunner.RunEnumeration()
 
-	// httpx removes default ports for simplicity Ref: https://pkg.go.dev/gitlab.4399.cn/gz007/httpx/common/stringz#RemoveURLDefaultPort
+	// httpx removes default ports for simplicity Ref: https://pkg.go.dev/github.com/AbelChe/httpx/common/stringz#RemoveURLDefaultPort
 	expected := "https://scanme.sh"
 
 	if got != expected {
@@ -93,7 +93,7 @@ func (h *httpxLibraryWithStream) Execute() error {
 
 	httpxRunner.RunEnumeration()
 
-	// httpx removes default ports for simplicity Ref: https://pkg.go.dev/gitlab.4399.cn/gz007/httpx/common/stringz#RemoveURLDefaultPort
+	// httpx removes default ports for simplicity Ref: https://pkg.go.dev/github.com/AbelChe/httpx/common/stringz#RemoveURLDefaultPort
 	expected := "https://scanme.sh"
 
 	if got != expected {

@@ -12,6 +12,13 @@ import (
 	"github.com/pkg/errors"
 	"golang.org/x/exp/maps"
 
+	"github.com/AbelChe/httpx/common/customextract"
+	"github.com/AbelChe/httpx/common/customheader"
+	"github.com/AbelChe/httpx/common/customlist"
+	customport "github.com/AbelChe/httpx/common/customports"
+	fileutilz "github.com/AbelChe/httpx/common/fileutil"
+	"github.com/AbelChe/httpx/common/httpx"
+	"github.com/AbelChe/httpx/common/stringz"
 	"github.com/projectdiscovery/cdncheck"
 	"github.com/projectdiscovery/goconfig"
 	"github.com/projectdiscovery/goflags"
@@ -26,13 +33,6 @@ import (
 	stringsutil "github.com/projectdiscovery/utils/strings"
 	updateutils "github.com/projectdiscovery/utils/update"
 	wappalyzer "github.com/projectdiscovery/wappalyzergo"
-	"gitlab.4399.cn/gz007/httpx/common/customextract"
-	"gitlab.4399.cn/gz007/httpx/common/customheader"
-	"gitlab.4399.cn/gz007/httpx/common/customlist"
-	customport "gitlab.4399.cn/gz007/httpx/common/customports"
-	fileutilz "gitlab.4399.cn/gz007/httpx/common/fileutil"
-	"gitlab.4399.cn/gz007/httpx/common/httpx"
-	"gitlab.4399.cn/gz007/httpx/common/stringz"
 )
 
 const (

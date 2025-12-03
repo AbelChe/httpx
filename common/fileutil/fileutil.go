@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"regexp"
 
+	"github.com/AbelChe/httpx/common/stringz"
 	fileutil "github.com/projectdiscovery/utils/file"
-	"gitlab.4399.cn/gz007/httpx/common/stringz"
 )
 
 // HasStdin determines if the user has piped input

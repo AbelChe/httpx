@@ -8,12 +8,12 @@ import (
 	"runtime"
 	"runtime/pprof"
 
+	"github.com/AbelChe/httpx/internal/pdcp"
+	"github.com/AbelChe/httpx/runner"
 	"github.com/logrusorgru/aurora"
 	"github.com/projectdiscovery/gologger"
 	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
 	_ "github.com/projectdiscovery/utils/pprof"
-	"gitlab.4399.cn/gz007/httpx/internal/pdcp"
-	"gitlab.4399.cn/gz007/httpx/runner"
 )
 
 func main() {

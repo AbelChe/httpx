@@ -1,4 +1,4 @@
-module gitlab.4399.cn/gz007/httpx
+module github.com/AbelChe/httpx
 
 go 1.23.0
 

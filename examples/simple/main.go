@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"log"
 
+	"github.com/AbelChe/httpx/runner"
 	"github.com/projectdiscovery/goflags"
 	"github.com/projectdiscovery/gologger"
 	"github.com/projectdiscovery/gologger/levels"
-	"gitlab.4399.cn/gz007/httpx/runner"
 )
 
 func main() {

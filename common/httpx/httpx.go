@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/AbelChe/httpx/common/httputilz"
 	"github.com/microcosm-cc/bluemonday"
 	"github.com/projectdiscovery/cdncheck"
 	"github.com/projectdiscovery/fastdialer/fastdialer"
@@ -25,7 +26,6 @@ import (
 	pdhttputil "github.com/projectdiscovery/utils/http"
 	stringsutil "github.com/projectdiscovery/utils/strings"
 	urlutil "github.com/projectdiscovery/utils/url"
-	"gitlab.4399.cn/gz007/httpx/common/httputilz"
 	"golang.org/x/net/context"
 	"golang.org/x/net/http2"
 )

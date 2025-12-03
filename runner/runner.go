@@ -27,6 +27,10 @@ import (
 
 	"golang.org/x/exp/maps"
 
+	"github.com/AbelChe/httpx/common/customextract"
+	"github.com/AbelChe/httpx/common/hashes/jarm"
+	"github.com/AbelChe/httpx/common/pagetypeclassifier"
+	"github.com/AbelChe/httpx/static"
 	"github.com/PuerkitoBio/goquery"
 	"github.com/corona10/goimagehash"
 	"github.com/mfonda/simhash"
@@ -36,26 +40,27 @@ import (
 	"github.com/projectdiscovery/networkpolicy"
 	errorutil "github.com/projectdiscovery/utils/errors"
 	osutil "github.com/projectdiscovery/utils/os"
-	"gitlab.4399.cn/gz007/httpx/common/customextract"
-	"gitlab.4399.cn/gz007/httpx/common/hashes/jarm"
-	"gitlab.4399.cn/gz007/httpx/common/pagetypeclassifier"
-	"gitlab.4399.cn/gz007/httpx/static"
 
 	"github.com/Mzack9999/gcache"
 	"github.com/logrusorgru/aurora"
 	"github.com/pkg/errors"
 
+	"github.com/AbelChe/httpx/common/hashes"
 	"github.com/projectdiscovery/clistats"
 	"github.com/projectdiscovery/goconfig"
 	"github.com/projectdiscovery/retryablehttp-go"
 	sliceutil "github.com/projectdiscovery/utils/slice"
 	stringsutil "github.com/projectdiscovery/utils/strings"
 	urlutil "github.com/projectdiscovery/utils/url"
-	"gitlab.4399.cn/gz007/httpx/common/hashes"
 
 	"github.com/projectdiscovery/ratelimit"
 
 	// automatic fd max increase if running as root
+	customport "github.com/AbelChe/httpx/common/customports"
+	fileutilz "github.com/AbelChe/httpx/common/fileutil"
+	"github.com/AbelChe/httpx/common/httputilz"
+	"github.com/AbelChe/httpx/common/httpx"
+	"github.com/AbelChe/httpx/common/stringz"
 	_ "github.com/projectdiscovery/fdmax/autofdmax"
 	"github.com/projectdiscovery/gologger"
 	"github.com/projectdiscovery/hmap/store/hybrid"
@@ -67,11 +72,6 @@ import (
 	iputil "github.com/projectdiscovery/utils/ip"
 	syncutil "github.com/projectdiscovery/utils/sync"
 	wappalyzer "github.com/projectdiscovery/wappalyzergo"
-	customport "gitlab.4399.cn/gz007/httpx/common/customports"
-	fileutilz "gitlab.4399.cn/gz007/httpx/common/fileutil"
-	"gitlab.4399.cn/gz007/httpx/common/httputilz"
-	"gitlab.4399.cn/gz007/httpx/common/httpx"
-	"gitlab.4399.cn/gz007/httpx/common/stringz"
 )
 
 // Runner is a client for running the enumeration process.

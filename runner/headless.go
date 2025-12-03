@@ -27,7 +27,7 @@ type Browser struct {
 	engine  *rod.Browser
 	// TODO: Remove the Chrome PID kill code in favor of using Leakless(true).
 	// This change will be made if there are no complaints about zombie Chrome processes.
-	// Reference: https://gitlab.4399.cn/gz007/httpx/pull/1426
+	// Reference: https://github.com/AbelChe/httpx/pull/1426
 	// pids    map[int32]struct{}
 }
 
