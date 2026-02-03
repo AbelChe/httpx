@@ -27,18 +27,18 @@ import (
 
 	"golang.org/x/exp/maps"
 
+	"github.com/AbelChe/httpx/common/authprovider"
+	"github.com/AbelChe/httpx/common/customextract"
+	"github.com/AbelChe/httpx/common/hashes/jarm"
+	"github.com/AbelChe/httpx/common/inputformats"
+	"github.com/AbelChe/httpx/common/pagetypeclassifier"
+	"github.com/AbelChe/httpx/static"
 	"github.com/PuerkitoBio/goquery"
 	"github.com/corona10/goimagehash"
 	"github.com/gocarina/gocsv"
 	"github.com/mfonda/simhash"
 	asnmap "github.com/projectdiscovery/asnmap/libs"
 	"github.com/projectdiscovery/fastdialer/fastdialer"
-	"github.com/AbelChe/httpx/common/customextract"
-	"github.com/AbelChe/httpx/common/hashes/jarm"
-	"github.com/AbelChe/httpx/common/inputformats"
-	"github.com/AbelChe/httpx/common/pagetypeclassifier"
-	"github.com/AbelChe/httpx/common/authprovider"
-	"github.com/AbelChe/httpx/static"
 	"github.com/projectdiscovery/mapcidr/asn"
 	"github.com/projectdiscovery/networkpolicy"
 	osutil "github.com/projectdiscovery/utils/os"
@@ -48,9 +48,9 @@ import (
 	"github.com/logrusorgru/aurora"
 	"github.com/pkg/errors"
 
+	"github.com/AbelChe/httpx/common/hashes"
 	"github.com/projectdiscovery/clistats"
 	"github.com/projectdiscovery/goconfig"
-	"github.com/AbelChe/httpx/common/hashes"
 	"github.com/projectdiscovery/retryablehttp-go"
 	sliceutil "github.com/projectdiscovery/utils/slice"
 	stringsutil "github.com/projectdiscovery/utils/strings"
@@ -59,14 +59,14 @@ import (
 	"github.com/projectdiscovery/ratelimit"
 
 	// automatic fd max increase if running as root
-	_ "github.com/projectdiscovery/fdmax/autofdmax"
-	"github.com/projectdiscovery/gologger"
-	"github.com/projectdiscovery/hmap/store/hybrid"
 	customport "github.com/AbelChe/httpx/common/customports"
 	fileutilz "github.com/AbelChe/httpx/common/fileutil"
 	"github.com/AbelChe/httpx/common/httputilz"
 	"github.com/AbelChe/httpx/common/httpx"
 	"github.com/AbelChe/httpx/common/stringz"
+	_ "github.com/projectdiscovery/fdmax/autofdmax"
+	"github.com/projectdiscovery/gologger"
+	"github.com/projectdiscovery/hmap/store/hybrid"
 	"github.com/projectdiscovery/mapcidr"
 	"github.com/projectdiscovery/rawhttp"
 	converstionutil "github.com/projectdiscovery/utils/conversion"
@@ -1412,7 +1412,21 @@ func (r *Runner) RunEnumeration() {
 
 		protocol := r.options.protocol
 		// attempt to parse url as is
-		if u, err := r.parseURL(k); err == nil {
+		if stringsutil.HasPrefixAny(k, "http://", "https://") && stringsutil.ContainsAny(k, ",") {
+			urlProtocolStr := func() string {
+				switch {
+				case strings.HasPrefix(k, "http://"):
+					return httpx.HTTP
+				case strings.HasPrefix(k, "https://"):
+					return httpx.HTTPS
+				default:
+					return httpx.HTTP
+				}
+			}()
+			if r.options.NoFallbackScheme && urlProtocolStr == httpx.HTTP || urlProtocolStr == httpx.HTTPS {
+				protocol = urlProtocolStr
+			}
+		} else if u, err := r.parseURL(k); err == nil {
 			if r.options.NoFallbackScheme && u.Scheme == httpx.HTTP || u.Scheme == httpx.HTTPS {
 				protocol = u.Scheme
 			}
@@ -1702,7 +1716,23 @@ func (r *Runner) targets(hp *httpx.HTTPX, target string) chan httpx.Target {
 			}
 		case !stringsutil.HasPrefixAny(target, "http://", "https://") && stringsutil.ContainsAny(target, ","):
 			idxComma := strings.Index(target, ",")
-			results <- httpx.Target{Host: target[idxComma+1:], CustomHost: target[:idxComma]}
+			onlyHost, _, _ := net.SplitHostPort(target[:idxComma])
+			if onlyHost == "" {
+				onlyHost = target[:idxComma]
+			}
+			results <- httpx.Target{Host: target[idxComma+1:], CustomHost: target[:idxComma], CustomSniName: onlyHost}
+		case stringsutil.HasPrefixAny(target, "http://", "https://") && stringsutil.ContainsAny(target, ","):
+			idxComma := strings.Index(target, ",")
+			URL, err := r.parseURL(target[:idxComma])
+			if err != nil {
+				results <- httpx.Target{Host: target}
+				return
+			}
+			onlyHost, _, _ := net.SplitHostPort(URL.Host)
+			if onlyHost == "" {
+				onlyHost = URL.Host
+			}
+			results <- httpx.Target{Host: target[:idxComma], CustomHost: onlyHost, CustomIP: target[idxComma+1:], CustomSniName: onlyHost}
 		default:
 			results <- httpx.Target{Host: target}
 		}
@@ -1763,6 +1793,10 @@ retry:
 			requestIP = target.CustomIP
 		}
 		ctx = context.WithValue(context.Background(), fastdialer.IP, requestIP)
+		// Pass the custom SNI to solve the SSL handshake problem of the custom host
+		if target.CustomSniName != "" {
+			ctx = context.WithValue(ctx, fastdialer.SniName, target.CustomSniName)
+		}
 	} else {
 		ctx = context.Background()
 	}

@@ -4,10 +4,11 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/AbelChe/httpx/runner"
 	"github.com/projectdiscovery/goflags"
 	"github.com/projectdiscovery/gologger"
 	"github.com/projectdiscovery/gologger/levels"
+
+	"github.com/AbelChe/httpx/runner"
 )
 
 func main() {
@@ -15,9 +16,8 @@ func main() {
 
 	options := runner.Options{
 		InputTargetHost: goflags.StringSlice{
-			//"nursing.lzihospital.cn,103.213.96.250:443",
-			//"https://nursing.lzihospital.cn:443",
-			"https://nursing.lzihospital.cn:443\t103.213.96.249",
+			// 格式: http(s)://host:port,customip
+			"https://www.baidu.com,110.242.68.66",
 		},
 		Resolvers: []string{
 			"223.5.5.5:53", "223.6.6.6:53", "119.29.29.29:53", "180.76.76.76:53",
@@ -33,13 +33,13 @@ func main() {
 		ProbeAllIPS:               false,
 		NoFallback:                false,
 		Threads:                   50,
-		Verbose:                   false,
+		Verbose:                   true,
 		ExtractTitle:              true,
 		StatusCode:                true,
 		FollowHostRedirects:       false,
 		RandomAgent:               true,
 		Location:                  false,
-		Timeout:                   15,
+		Timeout:                   30,
 		Delay:                     -1,
 		MaxRedirects:              3,
 		OutputIP:                  true,
