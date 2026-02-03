@@ -32,7 +32,7 @@ func main() {
 
 		defer func() {
 			_ = pprof.Lookup("heap").WriteTo(f, 0)
-			f.Close()
+			_ = f.Close()
 			runtime.MemProfileRate = old
 			gologger.Print().Msgf("profile: memory profiling disabled, %s", options.Memprofile)
 		}()
@@ -45,7 +45,9 @@ func main() {
 		if err != nil {
 			gologger.Fatal().Msgf("Could not open file: %s\n", err)
 		}
-		defer file.Close()
+		defer func() {
+			_ = file.Close()
+		}()
 		dec := json.NewDecoder(file)
 		for dec.More() {
 			var r runner.Result
@@ -104,9 +106,6 @@ func setupOptionalAssetUpload(opts *runner.Options) *pdcp.UploadWriter {
 		}
 		return nil
 	}
-	if opts.Screenshot {
-		gologger.Fatal().Msgf("Screenshot option is not supported for dashboard upload yet")
-	}
 	gologger.Info().Msgf("To view results in UI dashboard, visit https://cloud.projectdiscovery.io/assets upon completion.")
 	h := &pdcpauth.PDCPCredHandler{}
 	creds, err := h.GetCreds()
@@ -129,10 +128,11 @@ func setupOptionalAssetUpload(opts *runner.Options) *pdcp.UploadWriter {
 	opts.OnClose = func() {
 		writer.Close()
 	}
+
 	// add additional metadata
 	if opts.AssetID != "" {
 		// silently ignore
-		_ = writer.SetAssetID(opts.AssetID)
+		writer.SetAssetID(opts.AssetID)
 	}
 	if opts.AssetName != "" {
 		// silently ignore

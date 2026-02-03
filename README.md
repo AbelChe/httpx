@@ -62,7 +62,7 @@
 
 # Installation Instructions
 
-`httpx` requires **go1.21** to install successfully. Run the following command to get the repo:
+`httpx` requires **go >=1.24.0** to install successfully. Run the following command to get the repo:
 
 ```sh
 go install -v github.com/AbelChe/httpx/cmd/httpx@latest
@@ -85,10 +85,6 @@ This will display help for the tool. Here are all the switches it supports.
 
 
 ```console
-Usage:
-  ./httpx [flags]
-
-Flags:
 httpx is a fast and multi-purpose HTTP toolkit that allows running multiple probes using the retryablehttp library.
 
 Usage:
@@ -96,9 +92,10 @@ Usage:
 
 Flags:
 INPUT:
-   -l, -list string      input file containing list of hosts to process
-   -rr, -request string  file containing raw request
-   -u, -target string[]  input target host(s) to probe
+   -l, -list string              input file containing list of hosts to process
+   -rr, -request string          file containing raw request
+   -u, -target string[]          input target host(s) to probe
+   -im, -input-mode string       mode of input file (burp)
 
 PROBES:
    -sc, -status-code      display response status-code
@@ -114,9 +111,12 @@ PROBES:
    -title                 display page title
    -bp, -body-preview     display first N characters of response body (default 100)
    -server, -web-server   display server name
-   -td, -tech-detect      display technology in use based on wappalyzer dataset
-   -method                display http request method
-   -websocket             display server using websocket
+   -td, -tech-detect                      display technology in use based on wappalyzer dataset
+   -cff, -custom-fingerprint-file string  path to a custom fingerprint file for technology detection
+   -cpe                                   display CPE (Common Platform Enumeration) based on awesome-search-queries
+   -wp, -wordpress                        display WordPress plugins and themes
+   -method                                display http request method
+   -ws, -websocket        display server using websocket
    -ip                    display host ip
    -cname                 display host cname
    -extract-fqdn, -efqdn  get domain and subdomains from response body and header in jsonl/csv output
@@ -133,6 +133,7 @@ HEADLESS:
    -ehb, -exclude-headless-body     enable excluding headless header from json output
    -st, -screenshot-timeout value   set timeout for screenshot in seconds (default 10s)
    -sid, -screenshot-idle value     set idle time before taking screenshot in seconds (default 1s)
+   -jsc, -javascript-code string[]   execute JavaScript code after navigation
 
 MATCHERS:
    -mc, -match-code string            match response with specified status code (-mc 200,302)
@@ -203,6 +204,8 @@ OUTPUT:
    -svrc, -store-vision-recon-cluster     include visual recon clusters (-ss and -sr only)
    -pr, -protocol string                  protocol to use (unknown, http11)
    -fepp, -filter-error-page-path string  path to store filtered error pages (default "filtered_error_page.json")
+   -lof, -list-output-fields              list available output field names for filtering
+   -eof, -exclude-output-fields string[]  exclude specified output fields from results
 
 CONFIGURATIONS:
    -config string                   path to the httpx configuration file (default $HOME/.config/httpx/config.yaml)
@@ -211,6 +214,7 @@ CONFIGURATIONS:
    -deny string[]                   denied list of IP/CIDR's to process (file or comma separated)
    -sni, -sni-name string           custom TLS SNI name
    -random-agent                    enable Random User-Agent to use (default true)
+   -auto-referer                    set the Referer header to the current URL (default false)
    -H, -header string[]             custom http headers to send with request
    -http-proxy, -proxy string       http proxy to use (eg http://127.0.0.1:8080)
    -unsafe                          send raw requests skipping golang normalization
@@ -230,6 +234,7 @@ CONFIGURATIONS:
    -tlsi, -tls-impersonate          enable experimental client hello (ja3) tls randomization
    -no-stdin                        Disable Stdin processing
    -hae, -http-api-endpoint string  experimental http api endpoint
+   -sf, -secret-file string         path to secret file for authentication
 
 DEBUG:
    -health-check, -hc        run diagnostic check up
@@ -276,9 +281,28 @@ For details about running httpx, see https://docs.projectdiscovery.io/tools/http
 # Notes
 
 - As default, `httpx` probe with **HTTPS** scheme and fall-back to **HTTP** only if **HTTPS** is not reachable.
+- Burp Suite XML exports can be used as input with `-l burp-export.xml -im burp`
 - The `-no-fallback` flag can be used to probe and display both **HTTP** and **HTTPS** result.
 - Custom scheme for ports can be defined, for example `-ports http:443,http:80,https:8443`
 - Custom resolver supports multiple protocol (**doh|tcp|udp**) in form of `protocol:resolver:port` (e.g. `udp:127.0.0.1:53`)
+- Secret files can be used for domain-based authentication via `-sf secrets.yaml`. Supported auth types: `BasicAuth`, `BearerToken`, `Header`, `Cookie`, `Query`. Example:
+  ```yaml
+  id: example-auth
+  info:
+    name: Example Auth Config
+  static:
+    - type: Header
+      domains:
+        - api.example.com
+      headers:
+        - key: X-API-Key
+          value: secret-key-here
+    - type: BasicAuth
+      domains-regex:
+        - ".*\\.internal\\.com$"
+      username: admin
+      password: secret
+  ```
 - The following flags should be used for specific use cases instead of running them as default with other probes:
    - `-ports`
    - `-path`
