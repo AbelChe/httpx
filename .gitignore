@@ -1,16 +1,61 @@
+# IDE
 .idea/
 .vscode/
-dist
+*.swp
+*.swo
+*~
+
+# Build outputs
+dist/
+httpx
+/httpx
 cmd/httpx/httpx
-integration_tests/httpx
-integration_tests/integration-test
 cmd/functional-test/httpx_dev
 cmd/functional-test/functional-test
 cmd/functional-test/httpx
-cmd/functional-test/*.cfg
 
-.devcontainer
-/httpx
-/dist
+# Test outputs
+integration_tests/httpx
+integration_tests/integration-test
+cmd/functional-test/*.cfg
+*.test
+*.out
+coverage.txt
+coverage.html
+
+# Output directories
+output/
+/output
+filtered_error_page.json
+
+# Configuration
 /resume.cfg
+*.cfg
+
+# Dependencies
 vendor/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+*.pid
+
+# DevContainer
+.devcontainer
+
+# Go specific
+*.exe
+*.dll
+*.so
+*.dylib
+go.work
+go.work.sum

@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"log"
+	"time"
 
 	"github.com/projectdiscovery/goflags"
 	"github.com/projectdiscovery/gologger"
@@ -17,7 +18,7 @@ func main() {
 	options := runner.Options{
 		InputTargetHost: goflags.StringSlice{
 			// 格式: http(s)://host:port,customip
-			"https://www.baidu.com,110.242.68.66",
+			"https://www.apple.com.cn,23.212.206.229",
 		},
 		Resolvers: []string{
 			"223.5.5.5:53", "223.6.6.6:53", "119.29.29.29:53", "180.76.76.76:53",
@@ -33,7 +34,7 @@ func main() {
 		ProbeAllIPS:               false,
 		NoFallback:                false,
 		Threads:                   50,
-		Verbose:                   true,
+		Verbose:                   false,
 		ExtractTitle:              true,
 		StatusCode:                true,
 		FollowHostRedirects:       false,
@@ -51,8 +52,8 @@ func main() {
 		Probe:                     false, // MUST be false! If not, may be detected to the different protocol with port service scan by serverscan.
 		HostMaxErrors:             30,
 		Screenshot:                false,
-		ScreenshotTimeout:         10000000000,
-		ScreenshotIdle:            1000000000,
+		ScreenshotTimeout:         60 * time.Second,
+		ScreenshotIdle:            60 * time.Second,
 		UseInstalledChrome:        true, // 需要在环境变量中指定chrome目录
 		Favicon:                   true,
 		OutputFilterErrorPagePath: "filtered_error_page.json",
